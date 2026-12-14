@@ -2,7 +2,7 @@
 
 RAAM ranks a mixed asset universe each day and holds up to four names. A name can be held only if it is both RSI-strong and currently long its frozen indicator ensemble. Leftover weight goes to gold (GLD) when GLD is eligible, otherwise cash.
 
-**Universe:** `BTC-USD`, `TQQQ`, `UPRO`, `SMH.L`, `QTUM`, `GLD`
+**Universe:** `BTCUSDT`, `TQQQ`, `UPRO`, `SMH`, `QTUM`, `GLD`
 
 The per-ticker OR ensembles are frozen in `Ensemble_results/master_leaderboard_ensembles.json`. The notebooks load that file and allocate across those assets; they do not re-search ensembles.
 
@@ -28,14 +28,14 @@ Active universe CSVs:
 
 | File | Ticker |
 |---|---|
-| `btc_usd_raam.csv` | BTC-USD |
+| `btcusdt_raam.csv` | BTCUSDT |
 | `tqqq_raam.csv` | TQQQ |
 | `upro_raam.csv` | UPRO |
-| `smh_l_raam.csv` | SMH.L |
+| `smh_raam.csv` | SMH |
 | `qtum_raam.csv` | QTUM |
 | `gld_raam.csv` | GLD |
 
-Other CSVs in `RAAM_data/` (`eth_usd_raam.csv`, `qqq_raam.csv`, `stoxx50e_raam.csv`) are leftover from earlier experiments and are not in the current leaderboard or `TICKERS` list.
+Other CSVs in `RAAM_data/` (`eth_usd_raam.csv`, `qqq_raam.csv`, `stoxx50e_raam.csv`, `smh_l_raam.csv`) are leftover from earlier experiments and are not in the current leaderboard or `TICKERS` list. `smh_raam.csv` is written the next time RAAM or Live Trading runs.
 
 ### Upstream research (local / gitignored)
 
@@ -57,7 +57,7 @@ These are not re-run by RAAM; they produced the frozen leaderboard:
 4. **Allocate.** Yesterday’s rank and position set today’s weights. Dual eligibility: rank in 1–4 **and** position == 1. Each selected name gets 25%. Leftover slots go to GLD if eligible, else cash.
 5. **P&L.** Daily return = weight × buy-and-hold return (the ensemble is a gate, not the P&L series).
 
-Active indicator builders: `Triple EMA`, `MACD`, `AROON`, `STC`, `KAMA`, `SUPERTREND`, `KALMAN`, `RSI`, `ADX`, `DONCHIAN`, `TRIX`, `VORTEX`, `ALMA`.
+Active indicator builders: `Triple EMA`, `MACD`, `KALMAN`, `RSI`, `VORTEX`, `ALMA`. GLD also registers `TRIX`. SMH does not register `KALMAN`.
 
 Frozen leaderboard members in use: `Triple EMA`, `MACD`, `STC`, `RSI`, `ADX`, `VORTEX`, `ALMA`, `TRIX`.
 
